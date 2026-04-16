@@ -1,0 +1,90 @@
+\begin{thebibliography}{8}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Cheng et~al.(2024)Cheng, Sun, Chu, Xu, Li, Zhang, and
+  Wu]{cheng2024seeclick}
+Kanzhi Cheng, Qiushi Sun, Yougang Chu, Fangzhi Xu, Yantao Li, Jianbing Zhang,
+  and Zhiyong Wu.
+\newblock {SeeClick}: Harnessing {GUI} grounding for advanced visual {GUI}
+  agents.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association
+  for Computational Linguistics}, pp.\  9313--9332, 2024.
+\newblock \doi{10.18653/v1/2024.acl-long.505}.
+\newblock URL \url{https://doi.org/10.18653/v1/2024.acl-long.505}.
+
+\bibitem[{National Highway Traffic Safety
+  Administration}(2013)]{nhtsa2013visualmanual}
+{National Highway Traffic Safety Administration}.
+\newblock Visual-manual {NHTSA} driver distraction guidelines for in-vehicle
+  electronic devices.
+\newblock Docket No. NHTSA-2010-0053, 2013.
+
+\bibitem[Rawles et~al.(2025)Rawles, Clinckemaillie, Chang, Waltz, Lau, Fair,
+  Li, Bishop, Li, Campbell-Ajala, Toyama, Berry, Tyamagundlu, Lillicrap, and
+  Riva]{rawles2025androidworld}
+Christopher Rawles, Sarah Clinckemaillie, Yifan Chang, Jonathan Waltz,
+  Gabrielle Lau, Marybeth Fair, Alice Li, William~E. Bishop, Wei Li, Folawiyo
+  Campbell-Ajala, Daniel~Kenji Toyama, Robert~James Berry, Divya Tyamagundlu,
+  Timothy~P. Lillicrap, and Oriana Riva.
+\newblock {AndroidWorld}: A dynamic benchmarking environment for autonomous
+  agents.
+\newblock In \emph{The Thirteenth International Conference on Learning
+  Representations}, 2025.
+\newblock URL \url{https://openreview.net/forum?id=il5yUQsrjC}.
+
+\bibitem[Schick et~al.(2023)Schick, Dwivedi-Yu, Dess{\`i}, Raileanu, Lomeli,
+  Hambro, Zettlemoyer, Cancedda, and Scialom]{schick2023toolformer}
+Timo Schick, Jane Dwivedi-Yu, Roberto Dess{\`i}, Roberta Raileanu, Maria
+  Lomeli, Eric Hambro, Luke Zettlemoyer, Nicola Cancedda, and Thomas Scialom.
+\newblock Toolformer: Language models can teach themselves to use tools.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2023/hash/d842425e4bf79ba039352da0f658a906-Abstract-Conference.html}.
+
+\bibitem[Xie et~al.(2024)Xie, Zhang, Chen, Li, Zhao, Cao, Hua, Cheng, Shin,
+  Lei, Liu, Xu, Zhou, Savarese, Xiong, Zhong, and Yu]{xie2024osworld}
+Tianbao Xie, Danyang Zhang, Jixuan Chen, Xiaochuan Li, Siheng Zhao, Ruisheng
+  Cao, Toh~Jing Hua, Zhoujun Cheng, Dongchan Shin, Fangyu Lei, Yitao Liu,
+  Yiheng Xu, Shuyan Zhou, Silvio Savarese, Caiming Xiong, Victor Zhong, and Tao
+  Yu.
+\newblock {OSWorld}: Benchmarking multimodal agents for open-ended tasks in
+  real computer environments.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
+\newblock URL
+  \url{https://papers.nips.cc/paper_files/paper/2024/hash/5d413e48f84dc61244b6be550f1cd8f5-Abstract-Datasets_and_Benchmarks_Track.html}.
+
+\bibitem[Yao et~al.(2023)Yao, Zhao, Yu, Du, Shafran, Narasimhan, and
+  Cao]{yao2023react}
+Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik~R.
+  Narasimhan, and Yuan Cao.
+\newblock {ReAct}: Synergizing reasoning and acting in language models.
+\newblock In \emph{The Eleventh International Conference on Learning
+  Representations}, 2023.
+\newblock URL \url{https://openreview.net/forum?id=WE_vluYUL-X}.
+
+\bibitem[Zhang et~al.(2025)Zhang, Yang, Liu, Li, Han, Chen, Huang, Fu, and
+  Yu]{zhang2025appagent}
+Chi Zhang, Zhao Yang, Jiaxuan Liu, Yanda Li, Yucheng Han, Xin Chen, Zebiao
+  Huang, Bin Fu, and Gang Yu.
+\newblock {AppAgent}: Multimodal agents as smartphone users.
+\newblock In \emph{Proceedings of the 2025 CHI Conference on Human Factors in
+  Computing Systems}, pp.\  70:1--70:20, 2025.
+\newblock \doi{10.1145/3706598.3713600}.
+\newblock URL \url{https://doi.org/10.1145/3706598.3713600}.
+
+\bibitem[Zhou et~al.(2024)Zhou, Xu, Zhu, Zhou, Lo, Sridhar, Cheng, Ou, Bisk,
+  Fried, Alon, and Neubig]{zhou2024webarena}
+Shuyan Zhou, Frank~F. Xu, Hao Zhu, Xuhui Zhou, Robert Lo, Abishek Sridhar,
+  Xianyi Cheng, Tianyue Ou, Yonatan Bisk, Daniel Fried, Uri Alon, and Graham
+  Neubig.
+\newblock {WebArena}: A realistic web environment for building autonomous
+  agents.
+\newblock In \emph{The Twelfth International Conference on Learning
+  Representations}, 2024.
+\newblock URL \url{https://openreview.net/forum?id=oKn9c6ytLx}.
+
+\end{thebibliography}

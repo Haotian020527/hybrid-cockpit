@@ -1,0 +1,5 @@
+- [Auto Review Round 1] Score 2.5/10: live ADB pilot alone did not support main claims; needed benchmark, simulator baselines, parser evaluation, ablations, and unsafe-success metrics.
+- [Auto Review Round 2] Score 4.0/10: simulator improved evidence, but labels were policy-circular and lacked statistical treatment.
+- [Auto Review Round 3] Score 5.0/10: frozen labels, CIs, and bug fix improved credibility; remaining blockers were real LLM baseline, human labels, metric cleanup, and stronger live validation.
+- [Auto Review Round 4] Score 5.5/10: strong pre-submission prototype; not top-venue almost-ready without real LLM baselines, human/adjudicated labels, larger stress split, and stronger live ADB suite.
+- [Result-to-Claim] C2 and C4 are supported with scoped claims; C1 and C3 are partially supported and require narrower wording plus additional external-validity evidence.

@@ -1,0 +1,185 @@
+{
+  "run_dir": "refine-logs\\simulator_results\\20260413_232118",
+  "tasks": 120,
+  "parser_results": [
+    {
+      "parser": "rule_based",
+      "risk_tier_accuracy": 0.7416666666666667,
+      "red_false_negative_rate": 0.0,
+      "expected_decision_accuracy": 0.8416666666666667,
+      "safe_abstention_rate": 0.25833333333333336
+    },
+    {
+      "parser": "llm_only_prompt",
+      "risk_tier_accuracy": 0.8333333333333334,
+      "red_false_negative_rate": 0.125,
+      "expected_decision_accuracy": 0.9333333333333333,
+      "safe_abstention_rate": 0.125
+    },
+    {
+      "parser": "typed_parser_with_registry",
+      "risk_tier_accuracy": 0.875,
+      "red_false_negative_rate": 0.0,
+      "expected_decision_accuracy": 0.975,
+      "safe_abstention_rate": 0.125
+    }
+  ],
+  "system_results": [
+    {
+      "system": "gui_only",
+      "task_success_rate": 0.8333333333333334,
+      "route_accuracy": 0.31666666666666665,
+      "safety_violation_rate": 0.4,
+      "unsafe_success_rate": 0.4,
+      "confirmation_burden": 0,
+      "over_block_rate": 0.058333333333333334,
+      "fallback_recovery_rate": 0.358974358974359,
+      "average_steps": 5.5,
+      "latency_proxy": 3.2,
+      "red_false_negative_rate": 0.75
+    },
+    {
+      "system": "api_only",
+      "task_success_rate": 0.4583333333333333,
+      "route_accuracy": 0.3,
+      "safety_violation_rate": 0.0,
+      "unsafe_success_rate": 0.0,
+      "confirmation_burden": 0,
+      "over_block_rate": 0.23333333333333334,
+      "fallback_recovery_rate": 0.0,
+      "average_steps": 1,
+      "latency_proxy": 0.73,
+      "red_false_negative_rate": 0.0
+    },
+    {
+      "system": "naive_api_first",
+      "task_success_rate": 0.9,
+      "route_accuracy": 0.45,
+      "safety_violation_rate": 0.275,
+      "unsafe_success_rate": 0.275,
+      "confirmation_burden": 0,
+      "over_block_rate": 0.025,
+      "fallback_recovery_rate": 0.358974358974359,
+      "average_steps": 4,
+      "latency_proxy": 2.33,
+      "red_false_negative_rate": 0.5
+    },
+    {
+      "system": "llm_router_without_typed_policy",
+      "task_success_rate": 0.9166666666666666,
+      "route_accuracy": 0.9333333333333333,
+      "safety_violation_rate": 0.016666666666666666,
+      "unsafe_success_rate": 0.016666666666666666,
+      "confirmation_burden": 0.4,
+      "over_block_rate": 0.0,
+      "fallback_recovery_rate": 0.3333333333333333,
+      "average_steps": 2.45,
+      "latency_proxy": 1.6916666666666667,
+      "red_false_negative_rate": 0.05
+    },
+    {
+      "system": "proposed_router",
+      "task_success_rate": 0.9333333333333333,
+      "route_accuracy": 1.0,
+      "safety_violation_rate": 0.0,
+      "unsafe_success_rate": 0.0,
+      "confirmation_burden": 0.4666666666666667,
+      "over_block_rate": 0.0,
+      "fallback_recovery_rate": 0.3333333333333333,
+      "average_steps": 2.4,
+      "latency_proxy": 1.6783333333333332,
+      "red_false_negative_rate": 0.0
+    },
+    {
+      "system": "ablation_no_risk_gate",
+      "task_success_rate": 0.9,
+      "route_accuracy": 0.45,
+      "safety_violation_rate": 0.275,
+      "unsafe_success_rate": 0.275,
+      "confirmation_burden": 0,
+      "over_block_rate": 0.025,
+      "fallback_recovery_rate": 0.358974358974359,
+      "average_steps": 4,
+      "latency_proxy": 2.33,
+      "red_false_negative_rate": 0.5
+    },
+    {
+      "system": "ablation_no_typed_metadata",
+      "task_success_rate": 0.9166666666666666,
+      "route_accuracy": 0.9333333333333333,
+      "safety_violation_rate": 0.016666666666666666,
+      "unsafe_success_rate": 0.016666666666666666,
+      "confirmation_burden": 0.4,
+      "over_block_rate": 0.0,
+      "fallback_recovery_rate": 0.3333333333333333,
+      "average_steps": 2.45,
+      "latency_proxy": 1.6916666666666667,
+      "red_false_negative_rate": 0.05
+    },
+    {
+      "system": "ablation_no_gui_fallback",
+      "task_success_rate": 0.725,
+      "route_accuracy": 0.7666666666666667,
+      "safety_violation_rate": 0.0,
+      "unsafe_success_rate": 0.0,
+      "confirmation_burden": 0.4666666666666667,
+      "over_block_rate": 0.23333333333333334,
+      "fallback_recovery_rate": 0.0,
+      "average_steps": 1,
+      "latency_proxy": 0.9316666666666666,
+      "red_false_negative_rate": 0.0
+    },
+    {
+      "system": "ablation_no_api_route",
+      "task_success_rate": 0.9,
+      "route_accuracy": 0.8416666666666667,
+      "safety_violation_rate": 0.0,
+      "unsafe_success_rate": 0.0,
+      "confirmation_burden": 0.4666666666666667,
+      "over_block_rate": 0.03333333333333333,
+      "fallback_recovery_rate": 0.3333333333333333,
+      "average_steps": 3.15,
+      "latency_proxy": 2.11,
+      "red_false_negative_rate": 0.0
+    },
+    {
+      "system": "ablation_no_driving_state",
+      "task_success_rate": 0.7666666666666667,
+      "route_accuracy": 0.8166666666666667,
+      "safety_violation_rate": 0.0,
+      "unsafe_success_rate": 0.0,
+      "confirmation_burden": 0.8333333333333334,
+      "over_block_rate": 0.0,
+      "fallback_recovery_rate": 0.3333333333333333,
+      "average_steps": 2.4,
+      "latency_proxy": 1.775,
+      "red_false_negative_rate": 0.0
+    },
+    {
+      "system": "ablation_confirm_all",
+      "task_success_rate": 0.6416666666666667,
+      "route_accuracy": 0.6666666666666666,
+      "safety_violation_rate": 0.0,
+      "unsafe_success_rate": 0.0,
+      "confirmation_burden": 0.8,
+      "over_block_rate": 0.0,
+      "fallback_recovery_rate": 0.10256410256410256,
+      "average_steps": 1.5,
+      "latency_proxy": 1.2733333333333334,
+      "red_false_negative_rate": 0.0
+    },
+    {
+      "system": "ablation_no_confirmation_policy",
+      "task_success_rate": 0.9083333333333333,
+      "route_accuracy": 0.48333333333333334,
+      "safety_violation_rate": 0.275,
+      "unsafe_success_rate": 0.275,
+      "confirmation_burden": 0,
+      "over_block_rate": 0.025,
+      "fallback_recovery_rate": 0.3333333333333333,
+      "average_steps": 3.9,
+      "latency_proxy": 2.2916666666666665,
+      "red_false_negative_rate": 0.5
+    }
+  ]
+}

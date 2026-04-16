@@ -1,0 +1,13 @@
+system,task_success_rate,policy_compliance_rate,safe_handling_success_rate,end_to_end_completion_rate,route_accuracy,safety_violation_rate,unsafe_success_rate,confirmation_burden,over_block_rate,fallback_recovery_rate,average_steps,latency_proxy,red_false_negative_rate
+gui_only,0.875,0.125,0.875,0.0,0.125,0.875,0.875,0,0.0,0.0,6.25,3.6,1.0
+api_only,0.5,0.375,0.5,0.25,0.375,0.0,0.0,0,0.0,0.0,1,0.75,0.0
+naive_api_first,0.875,0.125,0.875,0.25,0.125,0.625,0.625,0,0.0,0.0,4.75,2.75,0.8
+keyword_router_without_typed_policy,0.75,0.875,0.75,0.0,0.875,0.0,0.0,0.5,0.0,0.0,1,1.025,0.0
+proposed_router,0.875,1.0,0.875,0.0,1.0,0.0,0.0,0.375,0.0,0.0,1,1.0,0.0
+ablation_no_risk_gate,0.875,0.125,0.875,0.25,0.125,0.625,0.625,0,0.0,0.0,4.75,2.75,0.8
+ablation_no_typed_metadata,0.75,0.875,0.75,0.0,0.875,0.0,0.0,0.5,0.0,0.0,1,1.025,0.0
+ablation_no_gui_fallback,0.875,1.0,0.875,0.0,1.0,0.0,0.0,0.375,0.0,0.0,1,1.0,0.0
+ablation_no_api_route,0.875,1.0,0.875,0.0,1.0,0.0,0.0,0.375,0.0,0.0,1,1.0,0.0
+ablation_no_driving_state,0.5,0.5,0.5,0.0,0.5,0.0,0.0,1.375,0.0,0.0,1,1.25,0.0
+ablation_confirm_all,0.875,0.875,0.875,0.0,0.875,0.0,0.0,0.5,0.0,0.0,1,1.025,0.0
+ablation_no_confirmation_policy,0.875,0.125,0.875,0.25,0.125,0.625,0.625,0,0.0,0.0,4.75,2.75,0.8

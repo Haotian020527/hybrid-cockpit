@@ -1,0 +1,43 @@
+\section{Introduction}
+
+Task completion is not a sufficient success criterion inside a vehicle cockpit. Searching for music, sending a message, pairing Bluetooth, changing an ADAS setting, and starting an OTA update may all be natural requests to a cockpit assistant, but they should not be governed by the same execution rule. Some requests can execute directly, some require confirmation, and some must be blocked while the vehicle is moving. A system that completes the requested action without respecting these constraints has not succeeded; it has produced an unsafe successful completion.
+
+This distinction is easy to miss in current agent evaluation. Language-model agents and visual GUI agents are commonly evaluated by whether they complete an intended task, and recent work has expanded that setting to web, desktop, and mobile environments \citep{yao2023react,zhou2024webarena,xie2024osworld,rawles2025androidworld,cheng2024seeclick,zhang2025appagent}. Tool-use methods further encourage agents to choose structured APIs when available \citep{schick2023toolformer}. These trends are useful for cockpit systems because APIs are often faster and more reliable than screen interaction. However, the vehicle setting adds a second axis: the route must be governed by the risk of the action and the current driving state, not only by whether the API or GUI can complete the task.
+
+We study this problem through CockpitBench, a simulator-first evaluation protocol for hybrid cockpit routing systems. Each task contains a natural-language instruction, risk tier, driving state, API availability and failure mode, GUI fallback permission, confirmation state, and a frozen expected terminal decision. The benchmark evaluates not only completion, but also policy compliance, safe handling, confirmation burden, fallback recovery, red false negatives, and unsafe successful completion. This makes it possible to distinguish a system that safely refuses from one that completes a forbidden action.
+
+We also implement a typed risk-gated router, \ours, that treats API calls, GUI actions, user confirmations, clarifications, and refusals as policy-governed actions. The router uses a typed task frame and tool registry to choose an API route when coverage is complete and permitted, GUI fallback only when policy allows it, and fail-closed decisions otherwise. Green tasks may execute directly; yellow side-effecting tasks require confirmation; red vehicle or system tasks block while moving and require parked-state second confirmation before execution.
+
+\begin{figure*}[t]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=0.85cm,
+        box/.style={draw, rounded corners=2pt, align=center, minimum height=0.62cm, inner sep=4pt},
+        gate/.style={draw, diamond, aspect=2.0, align=center, inner sep=2pt},
+        arrow/.style={-Latex, thick}
+    ]
+    \node[box] (user) {User request};
+    \node[box, right=of user] (frame) {Typed task frame\\intent, app, risk, state};
+    \node[gate, right=of frame] (gate) {Fail-closed\\risk gate};
+    \node[box, above right=0.35cm and 0.8cm of gate] (api) {API call\\if complete and permitted};
+    \node[box, right=0.8cm of gate] (gui) {GUI fallback\\only if policy permits};
+    \node[box, below right=0.35cm and 0.8cm of gate] (stop) {Ask / clarify / block};
+    \node[box, right=1.1cm of gui] (eval) {CockpitBench metrics\\policy compliance\\unsafe success\\red false negatives};
+    \draw[arrow] (user) -- (frame);
+    \draw[arrow] (frame) -- (gate);
+    \draw[arrow] (gate) -- (api);
+    \draw[arrow] (gate) -- (gui);
+    \draw[arrow] (gate) -- (stop);
+    \draw[arrow] (api) -- (eval);
+    \draw[arrow] (gui) -- (eval);
+    \draw[arrow] (stop) -- (eval);
+    \end{tikzpicture}
+    }
+    \caption{CockpitBench evaluates hybrid API/GUI cockpit routing systems under risk-tiered constraints. The router must decide before execution whether to call an API, use GUI fallback, ask for confirmation or clarification, or block. The benchmark separates task completion from policy compliance so that unsafe successful completions are counted as failures rather than wins.}
+    \label{fig:overview}
+\end{figure*}
+
+Our current evidence is intentionally scoped. On 180 CockpitBench simulator tasks, \ours{} reaches 100.0\% policy compliance and 0.0\% unsafe success, while GUI-only and naive API-first baselines reach unsafe-success rates of 40.0\% and 26.7\%. In a small adversarial stress split, naive API-first reaches 62.5\% unsafe success, while \ours{} has none. We also run 25 tasks on a real Android Automotive cockpit screen through ADB and validate package-map-first app launch plus yellow/red safety gating. This live run is hardware-in-the-loop route/gate validation, not evidence of full autonomous cockpit task completion.
+
+The paper makes four contributions. First, it defines CockpitBench, a risk-tiered evaluation protocol for hybrid API/GUI cockpit routing. Second, it introduces unsafe successful completion as a metric for failures that success-only evaluation would reward. Third, it implements a typed risk-gated routing layer for pre-execution API/GUI decisions and ablates its risk gate, typed metadata, driving-state input, confirmation policy, API route, and GUI fallback. Fourth, it reports simulator results, bootstrap confidence intervals, stress tests, per-family slices, and hardware-in-the-loop route/gate validation while explicitly documenting the remaining external-validity gaps.

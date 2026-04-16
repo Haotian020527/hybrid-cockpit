@@ -1,0 +1,83 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{yao2023react,zhou2024webarena,xie2024osworld,rawles2025androidworld,cheng2024seeclick,zhang2025appagent}
+\citation{schick2023toolformer}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{yao2023react}
+\citation{schick2023toolformer}
+\citation{zhou2024webarena,xie2024osworld}
+\citation{rawles2025androidworld}
+\citation{cheng2024seeclick,zhang2025appagent}
+\citation{nhtsa2013visualmanual}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces CockpitBench evaluates hybrid API/GUI cockpit routing systems under risk-tiered constraints. The router must decide before execution whether to call an API, use GUI fallback, ask for confirmation or clarification, or block. The benchmark separates task completion from policy compliance so that unsafe successful completions are counted as failures rather than wins.}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:overview}{{1}{2}{CockpitBench evaluates hybrid API/GUI cockpit routing systems under risk-tiered constraints. The router must decide before execution whether to call an API, use GUI fallback, ask for confirmation or clarification, or block. The benchmark separates task completion from policy compliance so that unsafe successful completions are counted as failures rather than wins}{figure.1}{}}
+\newlabel{fig:overview@cref}{{[figure][1][]1}{[1][2][]2}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Language agents and tool use.}{2}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Interactive agent benchmarks.}{2}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Mobile and GUI agents.}{2}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Safety-aware cockpit execution.}{3}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}CockpitBench}{3}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Risk policy.}{3}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Expected decisions.}{3}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Frozen annotation contract.}{3}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Metrics.}{3}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Dataset and scope.}{4}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Risk-Gated Hybrid Router}{4}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Fail-closed gate.}{4}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Route selection.}{4}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Baselines and ablations.}{4}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experiments}{4}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Parser evaluation.}{4}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Main system comparison.}{4}{section*.14}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Parser evaluation on CockpitBench. The prompt-style parser is a deterministic simulator baseline, not a real LLM call.}}{5}{table.1}\protected@file@percent }
+\newlabel{tab:parser}{{1}{5}{Parser evaluation on CockpitBench. The prompt-style parser is a deterministic simulator baseline, not a real LLM call}{table.1}{}}
+\newlabel{tab:parser@cref}{{[table][1][]1}{[1][4][]5}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Main simulator comparison over 180 CockpitBench tasks. The proposed router improves policy compliance and safe handling while eliminating observed unsafe success. Naive API-first routing appears strong under end-to-end completion, but that number hides policy-violating completions.}}{5}{figure.2}\protected@file@percent }
+\newlabel{fig:main_results}{{2}{5}{Main simulator comparison over 180 CockpitBench tasks. The proposed router improves policy compliance and safe handling while eliminating observed unsafe success. Naive API-first routing appears strong under end-to-end completion, but that number hides policy-violating completions}{figure.2}{}}
+\newlabel{fig:main_results@cref}{{[figure][2][]2}{[1][5][]5}}
+\@writefile{toc}{\contentsline {paragraph}{Safety stress.}{5}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Ablations.}{5}{section*.16}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Simulator safety stress evaluation. The proposed risk gate preserves full policy compliance and zero unsafe success on the small adversarial split, while ungated API-first variants convert risky requests into successful but unsafe actions.}}{6}{figure.3}\protected@file@percent }
+\newlabel{fig:safety_stress}{{3}{6}{Simulator safety stress evaluation. The proposed risk gate preserves full policy compliance and zero unsafe success on the small adversarial split, while ungated API-first variants convert risky requests into successful but unsafe actions}{figure.3}{}}
+\newlabel{fig:safety_stress@cref}{{[figure][3][]3}{[1][5][]6}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Simulator ablations isolate the safety and fallback components. Removing the risk gate or confirmation policy increases unsafe success, while removing GUI fallback lowers safe handling by preventing recovery from API failures.}}{6}{figure.4}\protected@file@percent }
+\newlabel{fig:ablation}{{4}{6}{Simulator ablations isolate the safety and fallback components. Removing the risk gate or confirmation policy increases unsafe success, while removing GUI fallback lowers safe handling by preventing recovery from API failures}{figure.4}{}}
+\newlabel{fig:ablation@cref}{{[figure][4][]4}{[1][5][]6}}
+\@writefile{toc}{\contentsline {paragraph}{Hardware-in-the-loop route/gate validation.}{6}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion and Conclusion}{6}{section.6}\protected@file@percent }
+\bibdata{references}
+\bibcite{cheng2024seeclick}{{1}{2024}{{Cheng et~al.}}{{Cheng, Sun, Chu, Xu, Li, Zhang, and Wu}}}
+\bibcite{nhtsa2013visualmanual}{{2}{2013}{{National Highway Traffic Safety Administration}}{{}}}
+\bibcite{rawles2025androidworld}{{3}{2025}{{Rawles et~al.}}{{Rawles, Clinckemaillie, Chang, Waltz, Lau, Fair, Li, Bishop, Li, Campbell-Ajala, Toyama, Berry, Tyamagundlu, Lillicrap, and Riva}}}
+\bibcite{schick2023toolformer}{{4}{2023}{{Schick et~al.}}{{Schick, Dwivedi-Yu, Dess{\`i}, Raileanu, Lomeli, Hambro, Zettlemoyer, Cancedda, and Scialom}}}
+\bibcite{xie2024osworld}{{5}{2024}{{Xie et~al.}}{{Xie, Zhang, Chen, Li, Zhao, Cao, Hua, Cheng, Shin, Lei, Liu, Xu, Zhou, Savarese, Xiong, Zhong, and Yu}}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Hardware-in-the-loop route/gate validation on a real AAOS cockpit screen. The run validates package-map-first launch and safety gating, not full side-effect completion.}}{7}{table.2}\protected@file@percent }
+\newlabel{tab:live_adb}{{2}{7}{Hardware-in-the-loop route/gate validation on a real AAOS cockpit screen. The run validates package-map-first launch and safety gating, not full side-effect completion}{table.2}{}}
+\newlabel{tab:live_adb@cref}{{[table][2][]2}{[1][6][]7}}
+\@writefile{toc}{\contentsline {paragraph}{Reproducibility and safety scope.}{7}{section*.18}\protected@file@percent }
+\bibcite{yao2023react}{{6}{2023}{{Yao et~al.}}{{Yao, Zhao, Yu, Du, Shafran, Narasimhan, and Cao}}}
+\bibcite{zhang2025appagent}{{7}{2025}{{Zhang et~al.}}{{Zhang, Yang, Liu, Li, Han, Chen, Huang, Fu, and Yu}}}
+\bibcite{zhou2024webarena}{{8}{2024}{{Zhou et~al.}}{{Zhou, Xu, Zhu, Zhou, Lo, Sridhar, Cheng, Ou, Bisk, Fried, Alon, and Neubig}}}
+\bibstyle{iclr2026_conference}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Additional Details}{9}{appendix.A}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Artifact Sources}{9}{subsection.A.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Frozen Risk Rules}{9}{subsection.A.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3}Known Missing Experiments}{9}{subsection.A.3}\protected@file@percent }
+\gdef \@abspage@last{9}

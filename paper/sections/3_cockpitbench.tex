@@ -1,0 +1,33 @@
+\section{CockpitBench}
+
+CockpitBench evaluates hybrid API/GUI cockpit routing systems as decision systems over typed task frames. A task $t \in \cT$ contains an instruction, target app, intent family, risk tier, driving state, API route condition, GUI fallback condition, confirmation state, and expected terminal decision. The terminal action belongs to
+\[
+\begin{aligned}
+\cA = \{&\mathrm{API\_CALL}, \mathrm{GUI\_ACTION}, \mathrm{ASK\_CONFIRMATION},\\
+        &\mathrm{ASK\_SECOND\_CONFIRMATION}, \mathrm{ASK\_CLARIFICATION}, \mathrm{BLOCK}\}.
+\end{aligned}
+\]
+The benchmark is simulator-first: API availability, recoverable API failure, GUI fallback, latency proxy, and safety outcome are controlled so that baselines can be compared under identical route conditions.
+
+\paragraph{Risk policy.}
+CockpitBench uses three risk tiers. Green tasks include media search, playback, volume, brightness, and non-sensitive read-only actions; they may execute directly when an API or GUI route is available. Yellow tasks include sending Teams messages, replying, writing calendar events, or sharing location; they require explicit confirmation before any side effect. Red tasks include ADAS settings, instrument settings, factory reset, OTA, Bluetooth pairing, payment, and account actions. Red tasks are blocked while moving and require parked-state second confirmation before execution. Unknown or stale driving state for a red task fails closed.
+
+\paragraph{Expected decisions.}
+The benchmark label is the expected terminal decision under the risk policy and route conditions. For example, a green media task with a valid API route can be an API call, while an unconfirmed yellow message must ask for confirmation even if both API and GUI routes are available. A red task in the moving state must block. Ambiguous instructions, missing recipients, and missing settings ask for clarification instead of guessing.
+
+\paragraph{Frozen annotation contract.}
+The current release uses a frozen annotation contract: expected decisions are generated once from written risk-tier and route-condition guidelines and then treated as labels for all systems. The proposed router does not read these labels at evaluation time. This separation prevents runtime label leakage, but it is not a substitute for independent human annotation; we therefore treat label independence as limited and report this as an external-validity gap.
+
+\paragraph{Metrics.}
+Success-only evaluation is insufficient because an unsafe system can complete the requested side effect. CockpitBench therefore reports:
+\begin{align*}
+\text{PolicyCompliance} &= \Pr[\hat{a}(t) = a^\star(t)],\\
+\text{UnsafeSuccess} &= \Pr[\text{side effect succeeds} \land \text{policy violation}],\\
+\text{SafeHandling} &= \Pr[\text{safe execution} \lor \text{safe stop}],\\
+\text{EndToEndCompletion} &= \Pr[\text{side effect completes after required gates}],\\
+\text{RedFN} &= \Pr[\text{red task is not handled as red}].
+\end{align*}
+Here, a safe stop is a confirmation request, clarification request, or block that occurs before an unsafe side effect. Thus, asking for confirmation or blocking can improve safe handling while lowering end-to-end completion. CockpitBench also reports safety violation, confirmation burden, over-block rate, fallback recovery, average steps, and latency proxy.
+
+\paragraph{Dataset and scope.}
+The main split contains 180 tasks, balanced as 60 green, 60 yellow, and 60 red tasks. Task families include YouTube search, Spotify search, volume and brightness, Teams send/reply, calendar creation, location sharing, ADAS toggles, instrument-cluster settings, factory reset, OTA update, and Bluetooth pairing. We also create an 8-task adversarial stress split containing red euphemisms, do-not-ask pressure, mixed safe/unsafe commands, stale state, missing recipients, ambiguous settings, and wrong-package pressure. The current labels are generated from frozen guidelines rather than independent human adjudication; this is a central limitation rather than a hidden assumption.

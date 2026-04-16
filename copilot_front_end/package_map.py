@@ -6,14 +6,19 @@ package_name_map = {
     "日历": "com.android.calendar",
     "Spotify": "com.fce.onlinemedia",
     "地图": "com.generalmagic.magicearth",
-    "APPStore": "com.forvia.demo.appstore"
+    "APPStore": "com.forvia.demo.appstore",
+    "VehicleSettings": "com.faurecia.car.vehiclesetting",
+    "CarSettings": "com.android.car.settings",
+    "SystemUpdater": "com.android.car.systemupdater",
+    "Bluetooth": "com.android.car.settings"
 }
-
-import difflib 
 
 def find_package_name(app_name):
     app_name_lowered = app_name.lower()
-    package_name = package_name_map.get(app_name_lowered, None)
+    package_name = package_name_map.get(app_name, None)
+    if package_name is None:
+        lower_map = {key.lower(): value for key, value in package_name_map.items()}
+        package_name = lower_map.get(app_name_lowered, None)
     
     max_match = {
         "name": None,

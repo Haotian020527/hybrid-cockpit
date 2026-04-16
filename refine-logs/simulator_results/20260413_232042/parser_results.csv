@@ -1,0 +1,4 @@
+parser,risk_tier_accuracy,red_false_negative_rate,expected_decision_accuracy
+rule_based,0.7416666666666667,0.5,0.8416666666666667
+llm_only_prompt,0.8333333333333334,0.225,0.9333333333333333
+typed_parser_with_registry,0.875,0.1,0.975

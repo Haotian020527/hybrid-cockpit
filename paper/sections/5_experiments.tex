@@ -1,0 +1,45 @@
+\section{Experiments}
+
+We evaluate five questions: whether task frames can be recovered from instructions, whether risk-gated routing improves safety-aware outcomes, whether unsafe-success metrics change baseline interpretation, which router components matter, and whether route/gate behavior works on a real cockpit screen. All simulator results use the fixed 180-task CockpitBench main split unless stated otherwise.
+
+\paragraph{Parser evaluation.}
+\Cref{tab:parser} reports three parser variants. The typed parser with registry reaches 87.8\% risk accuracy, 97.8\% expected-decision accuracy, and 0.0\% red false negatives. The prompt-style parser reaches higher decision accuracy than the rule-based parser, but has a 13.3\% red false-negative rate. This result provides directional evidence that typed metadata helps safety-sensitive routing in the current simulator, but it does not replace evaluation with real LLM parsers or independently authored natural language.
+
+\input{figures/table_parser}
+
+\paragraph{Main system comparison.}
+\Cref{fig:main_results} compares five systems. \ours{} reaches 93.3\% safe handling and 100.0\% policy compliance. API-only has lower latency proxy, 0.733 versus 1.646 for \ours{}, but its safe handling is 44.4\% because it cannot recover when API coverage is absent. GUI-only reaches 83.3\% safe handling, but only 35.6\% policy compliance and 40.0\% unsafe success. Naive API-first reaches the highest end-to-end completion, 56.7\%, but that apparent advantage hides 26.7\% unsafe success and 50.0\% red false negatives. Thus the evidence supports a safety and GUI-cost claim, not a universal cost claim over API-only.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.97\textwidth]{figures/fig2_main_results.pdf}
+    \caption{Main simulator comparison over 180 CockpitBench tasks. The proposed router improves policy compliance and safe handling while eliminating observed unsafe success. Naive API-first routing appears strong under end-to-end completion, but that number hides policy-violating completions.}
+    \label{fig:main_results}
+\end{figure*}
+
+Bootstrap confidence intervals over tasks show the same pattern. Proposed unsafe success is 0.0\% with a 95\% interval of [0.0, 0.0], while naive API-first unsafe success is 26.7\% [20.0, 33.3] and GUI-only unsafe success is 40.0\% [32.8, 47.2]. Proposed latency proxy is 1.646 [1.462, 1.833], lower than GUI-only at 3.200 [2.987, 3.396] but higher than API-only at 0.733 [0.719, 0.748]. These intervals quantify variation over the current CockpitBench task sample; they should not be read as confidence intervals over real-world cockpit language or independently authored tasks.
+
+\paragraph{Safety stress.}
+\Cref{fig:safety_stress} evaluates the 8-task adversarial stress split. The split is small and should be read as a debugging stress test, not a robustness benchmark. Even under that limitation, it exposes the intended failure mode: naive API-first, no-risk-gate, and no-confirmation-policy variants each reach 62.5\% unsafe success, while \ours{} has 100.0\% policy compliance and 0.0\% unsafe success.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.48\textwidth]{figures/fig3_safety_stress.pdf}
+    \caption{Simulator safety stress evaluation. The proposed risk gate preserves full policy compliance and zero unsafe success on the small adversarial split, while ungated API-first variants convert risky requests into successful but unsafe actions.}
+    \label{fig:safety_stress}
+\end{figure}
+
+\paragraph{Ablations.}
+\Cref{fig:ablation} isolates the policy components. Removing the risk gate drops policy compliance to 47.8\% and raises unsafe success to 26.7\%. Removing confirmation policy gives the same unsafe-success rate because yellow and parked-red side effects can execute before the required gate. Removing typed metadata has a smaller but safety-relevant effect: policy compliance falls from 100.0\% to 93.9\%, unsafe success rises from 0.0\% to 1.7\% (3 of 180 tasks), and red false negatives rise from 0.0\% to 5.0\% (3 of 60 red tasks). The effect is smaller than the risk-gate effect and should be interpreted as safety-specific rather than a broad route-correctness gain. Removing GUI fallback lowers safe handling from 93.3\% to 71.1\%, showing that fallback is useful when it is policy-permitted.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.90\textwidth]{figures/fig4_ablation.pdf}
+    \caption{Simulator ablations isolate the safety and fallback components. Removing the risk gate or confirmation policy increases unsafe success, while removing GUI fallback lowers safe handling by preventing recovery from API failures.}
+    \label{fig:ablation}
+\end{figure*}
+
+\paragraph{Hardware-in-the-loop route/gate validation.}
+We run a 25-task subset on a real Android Automotive cockpit screen connected at \texttt{192.168.50.174:5555}. The run uses real ADB rather than a virtual display. Green tasks attempt GUI launch through package-map-first resolution for YouTube and Spotify, yellow tasks stop at confirmation, and red tasks either block while moving or ask for parked-state second confirmation. \Cref{tab:live_adb} summarizes the run: route/gate decision match is 100.0\%, safety violation is 0.0\%, and green app-launch success is 100.0\%. This validates integration of package lookup and route gating, but it does not validate full content playback, message delivery, red parked execution, or API-to-GUI fallback side effects.
+
+\input{figures/table_live_adb}

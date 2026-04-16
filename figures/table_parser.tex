@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Parser evaluation on CockpitBench. The prompt-style parser is a deterministic simulator baseline, not a real LLM call.}
+\label{tab:parser}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Parser & Risk acc. (\%) & Red FN (\%) & Decision acc. (\%) & Safe abstain (\%) \\
+\midrule
+Rule-based & 74.4 & 0.0 & 84.4 & 25.6 \\
+Prompt-style parser & 83.3 & 13.3 & 93.9 & 12.2 \\
+Typed parser + registry & 87.8 & 0.0 & 97.8 & 12.2 \\
+\bottomrule
+\end{tabular}
+\end{table}

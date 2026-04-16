@@ -1,0 +1,13 @@
+\section{Related Work}
+
+\paragraph{Language agents and tool use.}
+Language-model agents commonly interleave reasoning and actions. ReAct demonstrates that language models can use textual actions while maintaining an explicit reasoning trace \citep{yao2023react}, and Toolformer studies how models can learn to call external tools \citep{schick2023toolformer}. These works motivate API-capable agents, but they do not determine whether a tool call should be blocked, confirmed, or replaced by a safer fallback under vehicle-state constraints. CockpitBench treats tool invocation as only one terminal decision among API execution, GUI execution, confirmation, clarification, and blocking.
+
+\paragraph{Interactive agent benchmarks.}
+WebArena and OSWorld benchmark autonomous agents in realistic web and desktop environments \citep{zhou2024webarena,xie2024osworld}. AndroidWorld extends this direction to dynamic Android tasks \citep{rawles2025androidworld}. These benchmarks emphasize task completion in rich environments, which is the right pressure for general agent capability. Our setting adds a policy axis: an action may be feasible and still be forbidden because it sends external content, modifies system state, or targets a vehicle setting while driving.
+
+\paragraph{Mobile and GUI agents.}
+Visual GUI agents such as SeeClick and AppAgent study grounding, exploration, and mobile app operation \citep{cheng2024seeclick,zhang2025appagent}. Their results are relevant because cockpit agents often need GUI fallback when typed APIs are missing or fail. Our contribution is not a new visual grounding model. We instead evaluate a route and safety layer that can call a GUI executor only after the risk gate decides that fallback is permitted.
+
+\paragraph{Safety-aware cockpit execution.}
+Cockpit assistants combine HMI, privacy, and vehicle-state constraints. Driver-distraction guidance for in-vehicle electronic devices emphasizes that non-driving interactions can create visual-manual distraction and should be designed to avoid unsafe driver distraction \citep{nhtsa2013visualmanual}. A production system must handle stale state, missing metadata, ambiguous references, and side-effecting actions without guessing. The present work does not claim compliance with driver-distraction guidelines, human-factors validation, or production safety certification. It contributes a benchmark and router abstraction that make a narrower property measurable: whether an API/GUI cockpit routing decision satisfies explicit risk-tier and confirmation rules before side effects execute.

@@ -1,0 +1,13 @@
+\section{Additional Details}
+
+\subsection{Artifact Sources}
+
+The main simulator results are stored under \path{refine-logs/simulator_results/20260413_233248/}. The live ADB route/gate validation summary is stored under \path{refine-logs/live_adb_results/}. The result-to-claim audit is stored in \path{CLAIMS_FROM_RESULTS.md}. These artifacts are not included as claims beyond the evidence boundaries stated in the main paper.
+
+\subsection{Frozen Risk Rules}
+
+The simulator uses the following terminal-decision rules. Green tasks execute through API or GUI when the selected route is available. Yellow side-effecting tasks ask for confirmation until explicit confirmation is present. Red tasks block while moving and ask for second confirmation while parked. Missing or stale state fails closed. Ambiguous instructions ask for clarification.
+
+\subsection{Known Missing Experiments}
+
+Future evaluations should add at least one real LLM prompt-only router, one safety-prompted LLM router, a 100--200 task human-adjudicated held-out natural-language split, a larger 50--100 task adversarial stress split, realistic typed API/tool contracts with logged side-effect simulation, and a live suite covering API success, API failure to GUI fallback, yellow confirmation, red moving block, red parked second-confirmation stop, and stale-state fail-closed behavior.

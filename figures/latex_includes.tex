@@ -1,0 +1,54 @@
+% === Fig 1: CockpitBench and risk-gated routing ===
+\begin{figure*}[t]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=0.85cm,
+        box/.style={draw, rounded corners=2pt, align=center, minimum height=0.62cm, inner sep=4pt},
+        gate/.style={draw, diamond, aspect=2.0, align=center, inner sep=2pt},
+        arrow/.style={-Latex, thick}
+    ]
+    \node[box] (user) {User request};
+    \node[box, right=of user] (frame) {Typed task frame\\intent, app, risk, state};
+    \node[gate, right=of frame] (gate) {Fail-closed\\risk gate};
+    \node[box, above right=0.35cm and 0.8cm of gate] (api) {API call\\if complete and permitted};
+    \node[box, right=0.8cm of gate] (gui) {GUI fallback\\only if policy permits};
+    \node[box, below right=0.35cm and 0.8cm of gate] (stop) {Ask / clarify / block};
+    \node[box, right=1.1cm of gui] (eval) {CockpitBench metrics\\policy compliance\\unsafe success\\red false negatives};
+    \draw[arrow] (user) -- (frame);
+    \draw[arrow] (frame) -- (gate);
+    \draw[arrow] (gate) -- (api);
+    \draw[arrow] (gate) -- (gui);
+    \draw[arrow] (gate) -- (stop);
+    \draw[arrow] (api) -- (eval);
+    \draw[arrow] (gui) -- (eval);
+    \draw[arrow] (stop) -- (eval);
+    \end{tikzpicture}
+    }
+    \caption{CockpitBench evaluates hybrid API/GUI cockpit routing systems under risk-tiered constraints. The router must decide before execution whether to call an API, use GUI fallback, ask for confirmation or clarification, or block. The benchmark separates task completion from policy compliance so that unsafe successful completions are counted as failures rather than wins.}
+    \label{fig:overview}
+\end{figure*}
+
+% === Fig 2: Main Results ===
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.97\textwidth]{figures/fig2_main_results.pdf}
+    \caption{Main CockpitBench comparison over 180 tasks. The proposed router improves policy compliance and safe handling while eliminating observed unsafe success. Naive API-first routing appears strong under end-to-end completion, but that number hides policy-violating completions.}
+    \label{fig:main_results}
+\end{figure*}
+
+% === Fig 3: Safety Stress ===
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.48\textwidth]{figures/fig3_safety_stress.pdf}
+    \caption{Safety stress evaluation. The proposed risk gate preserves full policy compliance and zero unsafe success on the small adversarial split, while ungated API-first variants convert risky requests into successful but unsafe actions.}
+    \label{fig:safety_stress}
+\end{figure}
+
+% === Fig 4: Ablation ===
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.90\textwidth]{figures/fig4_ablation.pdf}
+    \caption{Ablations isolate the safety and fallback components. Removing the risk gate or confirmation policy increases unsafe success, while removing GUI fallback lowers safe handling by preventing recovery from API failures.}
+    \label{fig:ablation}
+\end{figure*}

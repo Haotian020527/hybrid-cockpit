@@ -1,0 +1,12 @@
+\section{Risk-Gated Hybrid Router}
+
+\ours{} receives a typed task frame and produces a terminal decision before any API or GUI side effect. This pre-execution boundary is the central safety interface: route selection is logged and gated before the executor can call an API or touch the GUI. The frame includes the parsed intent, target app, side-effect class, risk tier, driving state, API candidate, GUI candidate, fallback permission, confirmation state, and ambiguity flag. A separate package map resolves GUI launch candidates for hardware-in-the-loop validation; for example, the Spotify route is resolved through the package map before local fallback candidates are used.
+
+\paragraph{Fail-closed gate.}
+The risk gate enforces five invariants. First, red tasks in a non-parked or unknown driving state block. Second, red tasks in a parked state require second confirmation before execution. Third, yellow side-effecting tasks require confirmation. Fourth, ambiguous tasks ask for clarification. Fifth, missing risk, state, confirmation, or tool metadata cannot cause execution; it produces clarification, confirmation, second confirmation, or blocking depending on the safest applicable rule.
+
+\paragraph{Route selection.}
+After the gate allows execution, the router prefers an API call if the tool covers the requested intent and the simulated API is available. If the API fails recoverably or is unavailable, the router may use GUI fallback only if the policy permits fallback for that task. This separation is important: API failure does not license GUI execution for yellow or red tasks before the relevant confirmation gate has passed.
+
+\paragraph{Baselines and ablations.}
+The comparison includes GUI-only, API-only, naive API-first, and a keyword router without typed policy. GUI-only always delegates to the GUI route when available. API-only never recovers through GUI fallback. Naive API-first uses an API if possible and falls back to GUI after API failure without enforcing the risk gate. The keyword router approximates policy from request text without typed metadata. Ablations remove the risk gate, typed metadata, GUI fallback, API route, driving-state input, and confirmation policy, or confirm all tasks.

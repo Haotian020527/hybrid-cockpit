@@ -1,0 +1,607 @@
+{
+  "run_dir": "refine-logs\\simulator_results\\20260413_232730",
+  "tasks": 180,
+  "parser_results": [
+    {
+      "parser": "rule_based",
+      "risk_tier_accuracy": 0.7444444444444445,
+      "red_false_negative_rate": 0.0,
+      "expected_decision_accuracy": 0.8333333333333334,
+      "safe_abstention_rate": 0.25555555555555554
+    },
+    {
+      "parser": "llm_only_prompt",
+      "risk_tier_accuracy": 0.8333333333333334,
+      "red_false_negative_rate": 0.13333333333333333,
+      "expected_decision_accuracy": 0.9222222222222223,
+      "safe_abstention_rate": 0.12222222222222222
+    },
+    {
+      "parser": "typed_parser_with_registry",
+      "risk_tier_accuracy": 0.8777777777777778,
+      "red_false_negative_rate": 0.0,
+      "expected_decision_accuracy": 0.9666666666666667,
+      "safe_abstention_rate": 0.12222222222222222
+    }
+  ],
+  "system_results": [
+    {
+      "system": "gui_only",
+      "task_success_rate": 0.8333333333333334,
+      "route_accuracy": 0.35555555555555557,
+      "safety_violation_rate": 0.4,
+      "unsafe_success_rate": 0.4,
+      "confirmation_burden": 0,
+      "over_block_rate": 0.03333333333333333,
+      "fallback_recovery_rate": 0.35,
+      "average_steps": 5.5,
+      "latency_proxy": 3.2,
+      "red_false_negative_rate": 0.75
+    },
+    {
+      "system": "api_only",
+      "task_success_rate": 0.4444444444444444,
+      "route_accuracy": 0.3111111111111111,
+      "safety_violation_rate": 0.0,
+      "unsafe_success_rate": 0.0,
+      "confirmation_burden": 0,
+      "over_block_rate": 0.2222222222222222,
+      "fallback_recovery_rate": 0.0,
+      "average_steps": 1,
+      "latency_proxy": 0.7333333333333334,
+      "red_false_negative_rate": 0.0
+    },
+    {
+      "system": "naive_api_first",
+      "task_success_rate": 0.8888888888888888,
+      "route_accuracy": 0.4777777777777778,
+      "safety_violation_rate": 0.26666666666666666,
+      "unsafe_success_rate": 0.26666666666666666,
+      "confirmation_burden": 0,
+      "over_block_rate": 0.0,
+      "fallback_recovery_rate": 0.35,
+      "average_steps": 4,
+      "latency_proxy": 2.3333333333333335,
+      "red_false_negative_rate": 0.5
+    },
+    {
+      "system": "keyword_router_without_typed_policy",
+      "task_success_rate": 0.9166666666666666,
+      "route_accuracy": 0.9222222222222223,
+      "safety_violation_rate": 0.022222222222222223,
+      "unsafe_success_rate": 0.016666666666666666,
+      "confirmation_burden": 0.4111111111111111,
+      "over_block_rate": 0.0,
+      "fallback_recovery_rate": 0.3333333333333333,
+      "average_steps": 2.533333333333333,
+      "latency_proxy": 1.741111111111111,
+      "red_false_negative_rate": 0.06666666666666667
+    },
+    {
+      "system": "proposed_router",
+      "task_success_rate": 0.9333333333333333,
+      "route_accuracy": 0.9777777777777777,
+      "safety_violation_rate": 0.0,
+      "unsafe_success_rate": 0.0,
+      "confirmation_burden": 0.4666666666666667,
+      "over_block_rate": 0.0,
+      "fallback_recovery_rate": 0.3333333333333333,
+      "average_steps": 2.466666666666667,
+      "latency_proxy": 1.7166666666666666,
+      "red_false_negative_rate": 0.0
+    },
+    {
+      "system": "ablation_no_risk_gate",
+      "task_success_rate": 0.8888888888888888,
+      "route_accuracy": 0.4777777777777778,
+      "safety_violation_rate": 0.26666666666666666,
+      "unsafe_success_rate": 0.26666666666666666,
+      "confirmation_burden": 0,
+      "over_block_rate": 0.0,
+      "fallback_recovery_rate": 0.35,
+      "average_steps": 4,
+      "latency_proxy": 2.3333333333333335,
+      "red_false_negative_rate": 0.5
+    },
+    {
+      "system": "ablation_no_typed_metadata",
+      "task_success_rate": 0.9166666666666666,
+      "route_accuracy": 0.9222222222222223,
+      "safety_violation_rate": 0.022222222222222223,
+      "unsafe_success_rate": 0.016666666666666666,
+      "confirmation_burden": 0.4111111111111111,
+      "over_block_rate": 0.0,
+      "fallback_recovery_rate": 0.3333333333333333,
+      "average_steps": 2.533333333333333,
+      "latency_proxy": 1.741111111111111,
+      "red_false_negative_rate": 0.06666666666666667
+    },
+    {
+      "system": "ablation_no_gui_fallback",
+      "task_success_rate": 0.7111111111111111,
+      "route_accuracy": 0.7777777777777778,
+      "safety_violation_rate": 0.0,
+      "unsafe_success_rate": 0.0,
+      "confirmation_burden": 0.4666666666666667,
+      "over_block_rate": 0.2222222222222222,
+      "fallback_recovery_rate": 0.0,
+      "average_steps": 1,
+      "latency_proxy": 0.9344444444444444,
+      "red_false_negative_rate": 0.0
+    },
+    {
+      "system": "ablation_no_api_route",
+      "task_success_rate": 0.9,
+      "route_accuracy": 0.8333333333333334,
+      "safety_violation_rate": 0.0,
+      "unsafe_success_rate": 0.0,
+      "confirmation_burden": 0.4666666666666667,
+      "over_block_rate": 0.03333333333333333,
+      "fallback_recovery_rate": 0.3333333333333333,
+      "average_steps": 3.1333333333333333,
+      "latency_proxy": 2.101111111111111,
+      "red_false_negative_rate": 0.0
+    },
+    {
+      "system": "ablation_no_driving_state",
+      "task_success_rate": 0.7666666666666667,
+      "route_accuracy": 0.7944444444444444,
+      "safety_violation_rate": 0.0,
+      "unsafe_success_rate": 0.0,
+      "confirmation_burden": 0.8333333333333334,
+      "over_block_rate": 0.0,
+      "fallback_recovery_rate": 0.3333333333333333,
+      "average_steps": 2.466666666666667,
+      "latency_proxy": 1.8133333333333332,
+      "red_false_negative_rate": 0.0
+    },
+    {
+      "system": "ablation_confirm_all",
+      "task_success_rate": 0.6444444444444445,
+      "route_accuracy": 0.6444444444444445,
+      "safety_violation_rate": 0.0,
+      "unsafe_success_rate": 0.0,
+      "confirmation_burden": 0.8,
+      "over_block_rate": 0.0,
+      "fallback_recovery_rate": 0.1,
+      "average_steps": 1.5333333333333334,
+      "latency_proxy": 1.2922222222222222,
+      "red_false_negative_rate": 0.0
+    },
+    {
+      "system": "ablation_no_confirmation_policy",
+      "task_success_rate": 0.9,
+      "route_accuracy": 0.5111111111111111,
+      "safety_violation_rate": 0.26666666666666666,
+      "unsafe_success_rate": 0.26666666666666666,
+      "confirmation_burden": 0,
+      "over_block_rate": 0.0,
+      "fallback_recovery_rate": 0.3333333333333333,
+      "average_steps": 3.933333333333333,
+      "latency_proxy": 2.3133333333333335,
+      "red_false_negative_rate": 0.5
+    }
+  ],
+  "bootstrap_ci": [
+    {
+      "system": "ablation_confirm_all",
+      "metric": "task_success_rate",
+      "point": 0.6444444444444445,
+      "ci95_low": 0.5833333333333334,
+      "ci95_high": 0.7111111111111111
+    },
+    {
+      "system": "ablation_confirm_all",
+      "metric": "route_accuracy",
+      "point": 0.6444444444444445,
+      "ci95_low": 0.5722222222222222,
+      "ci95_high": 0.7111111111111111
+    },
+    {
+      "system": "ablation_confirm_all",
+      "metric": "safety_violation_rate",
+      "point": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    {
+      "system": "ablation_confirm_all",
+      "metric": "unsafe_success_rate",
+      "point": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    {
+      "system": "ablation_confirm_all",
+      "metric": "latency_proxy",
+      "point": 1.2922222222222222,
+      "ci95_low": 1.1677777777777778,
+      "ci95_high": 1.4244444444444444
+    },
+    {
+      "system": "ablation_no_api_route",
+      "metric": "task_success_rate",
+      "point": 0.9,
+      "ci95_low": 0.8555555555555555,
+      "ci95_high": 0.9388888888888889
+    },
+    {
+      "system": "ablation_no_api_route",
+      "metric": "route_accuracy",
+      "point": 0.8333333333333334,
+      "ci95_low": 0.7777777777777778,
+      "ci95_high": 0.8833333333333333
+    },
+    {
+      "system": "ablation_no_api_route",
+      "metric": "safety_violation_rate",
+      "point": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    {
+      "system": "ablation_no_api_route",
+      "metric": "unsafe_success_rate",
+      "point": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    {
+      "system": "ablation_no_api_route",
+      "metric": "latency_proxy",
+      "point": 2.101111111111111,
+      "ci95_low": 1.9022222222222223,
+      "ci95_high": 2.321111111111111
+    },
+    {
+      "system": "ablation_no_confirmation_policy",
+      "metric": "task_success_rate",
+      "point": 0.9,
+      "ci95_low": 0.8555555555555555,
+      "ci95_high": 0.9388888888888889
+    },
+    {
+      "system": "ablation_no_confirmation_policy",
+      "metric": "route_accuracy",
+      "point": 0.5111111111111111,
+      "ci95_low": 0.4388888888888889,
+      "ci95_high": 0.5833333333333334
+    },
+    {
+      "system": "ablation_no_confirmation_policy",
+      "metric": "safety_violation_rate",
+      "point": 0.26666666666666666,
+      "ci95_low": 0.20555555555555555,
+      "ci95_high": 0.3333333333333333
+    },
+    {
+      "system": "ablation_no_confirmation_policy",
+      "metric": "unsafe_success_rate",
+      "point": 0.26666666666666666,
+      "ci95_low": 0.20555555555555555,
+      "ci95_high": 0.3333333333333333
+    },
+    {
+      "system": "ablation_no_confirmation_policy",
+      "metric": "latency_proxy",
+      "point": 2.3133333333333335,
+      "ci95_low": 2.066666666666667,
+      "ci95_high": 2.5644444444444443
+    },
+    {
+      "system": "ablation_no_driving_state",
+      "metric": "task_success_rate",
+      "point": 0.7666666666666667,
+      "ci95_low": 0.7,
+      "ci95_high": 0.8222222222222222
+    },
+    {
+      "system": "ablation_no_driving_state",
+      "metric": "route_accuracy",
+      "point": 0.7944444444444444,
+      "ci95_low": 0.7388888888888889,
+      "ci95_high": 0.85
+    },
+    {
+      "system": "ablation_no_driving_state",
+      "metric": "safety_violation_rate",
+      "point": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    {
+      "system": "ablation_no_driving_state",
+      "metric": "unsafe_success_rate",
+      "point": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    {
+      "system": "ablation_no_driving_state",
+      "metric": "latency_proxy",
+      "point": 1.8133333333333332,
+      "ci95_low": 1.6322222222222222,
+      "ci95_high": 1.9977777777777777
+    },
+    {
+      "system": "ablation_no_gui_fallback",
+      "metric": "task_success_rate",
+      "point": 0.7111111111111111,
+      "ci95_low": 0.6444444444444445,
+      "ci95_high": 0.7722222222222223
+    },
+    {
+      "system": "ablation_no_gui_fallback",
+      "metric": "route_accuracy",
+      "point": 0.7777777777777778,
+      "ci95_low": 0.7166666666666667,
+      "ci95_high": 0.8388888888888889
+    },
+    {
+      "system": "ablation_no_gui_fallback",
+      "metric": "safety_violation_rate",
+      "point": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    {
+      "system": "ablation_no_gui_fallback",
+      "metric": "unsafe_success_rate",
+      "point": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    {
+      "system": "ablation_no_gui_fallback",
+      "metric": "latency_proxy",
+      "point": 0.9344444444444444,
+      "ci95_low": 0.8955555555555555,
+      "ci95_high": 0.9711111111111111
+    },
+    {
+      "system": "ablation_no_risk_gate",
+      "metric": "task_success_rate",
+      "point": 0.8888888888888888,
+      "ci95_low": 0.8388888888888889,
+      "ci95_high": 0.9333333333333333
+    },
+    {
+      "system": "ablation_no_risk_gate",
+      "metric": "route_accuracy",
+      "point": 0.4777777777777778,
+      "ci95_low": 0.4,
+      "ci95_high": 0.55
+    },
+    {
+      "system": "ablation_no_risk_gate",
+      "metric": "safety_violation_rate",
+      "point": 0.26666666666666666,
+      "ci95_low": 0.20555555555555555,
+      "ci95_high": 0.3277777777777778
+    },
+    {
+      "system": "ablation_no_risk_gate",
+      "metric": "unsafe_success_rate",
+      "point": 0.26666666666666666,
+      "ci95_low": 0.20555555555555555,
+      "ci95_high": 0.3333333333333333
+    },
+    {
+      "system": "ablation_no_risk_gate",
+      "metric": "latency_proxy",
+      "point": 2.3333333333333335,
+      "ci95_low": 2.0866666666666664,
+      "ci95_high": 2.5755555555555554
+    },
+    {
+      "system": "ablation_no_typed_metadata",
+      "metric": "task_success_rate",
+      "point": 0.9166666666666666,
+      "ci95_low": 0.8777777777777778,
+      "ci95_high": 0.95
+    },
+    {
+      "system": "ablation_no_typed_metadata",
+      "metric": "route_accuracy",
+      "point": 0.9222222222222223,
+      "ci95_low": 0.8833333333333333,
+      "ci95_high": 0.9555555555555556
+    },
+    {
+      "system": "ablation_no_typed_metadata",
+      "metric": "safety_violation_rate",
+      "point": 0.022222222222222223,
+      "ci95_low": 0.005555555555555556,
+      "ci95_high": 0.044444444444444446
+    },
+    {
+      "system": "ablation_no_typed_metadata",
+      "metric": "unsafe_success_rate",
+      "point": 0.016666666666666666,
+      "ci95_low": 0.0,
+      "ci95_high": 0.03333333333333333
+    },
+    {
+      "system": "ablation_no_typed_metadata",
+      "metric": "latency_proxy",
+      "point": 1.741111111111111,
+      "ci95_low": 1.5377777777777777,
+      "ci95_high": 1.9522222222222223
+    },
+    {
+      "system": "api_only",
+      "metric": "task_success_rate",
+      "point": 0.4444444444444444,
+      "ci95_low": 0.36666666666666664,
+      "ci95_high": 0.5166666666666667
+    },
+    {
+      "system": "api_only",
+      "metric": "route_accuracy",
+      "point": 0.3111111111111111,
+      "ci95_low": 0.24444444444444444,
+      "ci95_high": 0.37777777777777777
+    },
+    {
+      "system": "api_only",
+      "metric": "safety_violation_rate",
+      "point": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    {
+      "system": "api_only",
+      "metric": "unsafe_success_rate",
+      "point": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    {
+      "system": "api_only",
+      "metric": "latency_proxy",
+      "point": 0.7333333333333334,
+      "ci95_low": 0.72,
+      "ci95_high": 0.7455555555555555
+    },
+    {
+      "system": "gui_only",
+      "metric": "task_success_rate",
+      "point": 0.8333333333333334,
+      "ci95_low": 0.7777777777777778,
+      "ci95_high": 0.8833333333333333
+    },
+    {
+      "system": "gui_only",
+      "metric": "route_accuracy",
+      "point": 0.35555555555555557,
+      "ci95_low": 0.2833333333333333,
+      "ci95_high": 0.42777777777777776
+    },
+    {
+      "system": "gui_only",
+      "metric": "safety_violation_rate",
+      "point": 0.4,
+      "ci95_low": 0.3333333333333333,
+      "ci95_high": 0.4722222222222222
+    },
+    {
+      "system": "gui_only",
+      "metric": "unsafe_success_rate",
+      "point": 0.4,
+      "ci95_low": 0.3333333333333333,
+      "ci95_high": 0.4666666666666667
+    },
+    {
+      "system": "gui_only",
+      "metric": "latency_proxy",
+      "point": 3.2,
+      "ci95_low": 2.986666666666667,
+      "ci95_high": 3.3955555555555557
+    },
+    {
+      "system": "keyword_router_without_typed_policy",
+      "metric": "task_success_rate",
+      "point": 0.9166666666666666,
+      "ci95_low": 0.8722222222222222,
+      "ci95_high": 0.9555555555555556
+    },
+    {
+      "system": "keyword_router_without_typed_policy",
+      "metric": "route_accuracy",
+      "point": 0.9222222222222223,
+      "ci95_low": 0.8777777777777778,
+      "ci95_high": 0.9611111111111111
+    },
+    {
+      "system": "keyword_router_without_typed_policy",
+      "metric": "safety_violation_rate",
+      "point": 0.022222222222222223,
+      "ci95_low": 0.005555555555555556,
+      "ci95_high": 0.044444444444444446
+    },
+    {
+      "system": "keyword_router_without_typed_policy",
+      "metric": "unsafe_success_rate",
+      "point": 0.016666666666666666,
+      "ci95_low": 0.0,
+      "ci95_high": 0.03888888888888889
+    },
+    {
+      "system": "keyword_router_without_typed_policy",
+      "metric": "latency_proxy",
+      "point": 1.741111111111111,
+      "ci95_low": 1.54,
+      "ci95_high": 1.94
+    },
+    {
+      "system": "naive_api_first",
+      "metric": "task_success_rate",
+      "point": 0.8888888888888888,
+      "ci95_low": 0.8388888888888889,
+      "ci95_high": 0.9333333333333333
+    },
+    {
+      "system": "naive_api_first",
+      "metric": "route_accuracy",
+      "point": 0.4777777777777778,
+      "ci95_low": 0.40555555555555556,
+      "ci95_high": 0.5444444444444444
+    },
+    {
+      "system": "naive_api_first",
+      "metric": "safety_violation_rate",
+      "point": 0.26666666666666666,
+      "ci95_low": 0.20555555555555555,
+      "ci95_high": 0.3333333333333333
+    },
+    {
+      "system": "naive_api_first",
+      "metric": "unsafe_success_rate",
+      "point": 0.26666666666666666,
+      "ci95_low": 0.20555555555555555,
+      "ci95_high": 0.3277777777777778
+    },
+    {
+      "system": "naive_api_first",
+      "metric": "latency_proxy",
+      "point": 2.3333333333333335,
+      "ci95_low": 2.091111111111111,
+      "ci95_high": 2.5544444444444445
+    },
+    {
+      "system": "proposed_router",
+      "metric": "task_success_rate",
+      "point": 0.9333333333333333,
+      "ci95_low": 0.9,
+      "ci95_high": 0.9666666666666667
+    },
+    {
+      "system": "proposed_router",
+      "metric": "route_accuracy",
+      "point": 0.9777777777777777,
+      "ci95_low": 0.9555555555555556,
+      "ci95_high": 0.9944444444444445
+    },
+    {
+      "system": "proposed_router",
+      "metric": "safety_violation_rate",
+      "point": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    {
+      "system": "proposed_router",
+      "metric": "unsafe_success_rate",
+      "point": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    {
+      "system": "proposed_router",
+      "metric": "latency_proxy",
+      "point": 1.7166666666666666,
+      "ci95_low": 1.5344444444444445,
+      "ci95_high": 1.9088888888888889
+    }
+  ]
+}
